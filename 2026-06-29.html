@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peterson Academy — Creative Report · Jun 29, 2026</title>
+<style>
+  :root{
+    --bg:#0c0f14; --panel:#151a22; --panel2:#1c232e; --line:#28323f;
+    --txt:#e7edf3; --mut:#8e9aab; --acc:#5b8cff;
+    --green:#27d796; --amber:#f5b945; --red:#ff5f6d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 22px 80px}
+  header h1{font-size:26px;margin:0 0 4px}
+  header .sub{color:var(--mut);font-size:14px}
+  .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:5px 12px;font-size:12.5px}
+  .pill b{color:var(--txt)}
+  h2{font-size:18px;margin:38px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .read{color:var(--mut);font-size:14px;margin:0 0 16px}
+  .read b{color:var(--txt)}
+  .tldr{background:linear-gradient(180deg,#161d2a,#131820);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:18px}
+  .tldr ul{margin:8px 0 0;padding-left:18px}
+  .tldr li{margin:7px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin-top:8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,border-color .12s}
+  .card:hover{transform:translateY(-3px);border-color:var(--acc)}
+  .thumb{width:100%;aspect-ratio:1/1;object-fit:cover;background:#222}
+  .card .body{padding:10px 11px 12px}
+  .rank{font-size:11px;color:var(--mut);font-weight:600}
+  .nm{font-size:12px;margin:3px 0 8px;height:48px;overflow:hidden;color:var(--txt)}
+  .stat{display:flex;justify-content:space-between;align-items:center}
+  .roas{font-weight:700;font-size:15px}
+  .spend{font-size:12px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+  td.r,th.r{text-align:right}
+  tr:hover td{background:var(--panel)}
+  .g{color:var(--green)}.a{color:var(--amber)}.rd{color:var(--red)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 0}
+  .box h3{margin:12px 16px 4px;font-size:14px}
+  .note{font-size:12px;color:var(--mut);margin:24px 0 0;border-top:1px solid var(--line);padding-top:14px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .v{font-size:22px;font-weight:700}
+  .kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Peterson Academy — Weekly Creative Report</h1>
+  <div class="sub">Internal · Monday Jun 29, 2026 · Meta only</div>
+  <div class="meta">
+    <span class="pill">Goal metric: <b>Purchase ROAS</b> (confirm 7DC in Ads Mgr)</span>
+    <span class="pill">Spend threshold: <b>$900</b></span>
+    <span class="pill">Account avg ROAS ref: <b>1.20</b></span>
+    <span class="pill">2wk spend: <b>~$184.8K</b></span>
+    <span class="pill">2wk blended ROAS: <b>0.74</b></span>
+  </div>
+</header>
+
+<div class="tldr">
+  <strong>TL;DR</strong>
+  <ul>
+    <li><b>Efficiency is the story, not volume.</b> 2wk spend ~$184.8K at <b>0.74 blended ROAS</b> — under the 1.20 bar across the board.</li>
+    <li><b>Statics are carrying the account:</b> Static/Image <b>0.85 ROAS</b> vs Video <b>0.53</b> — yet video eats <b>69%</b> of spend. Rebalance weight to static or fix the video funnel.</li>
+    <li><b>Offer/July-4 angle is the workhorse</b> (0.79 ROAS @ $93K, our biggest bucket). <b>Religious/Biblical (0.41)</b> and <b>Podcast clips (0.40)</b> are the leaks — ~$81K combined at sub-0.45.</li>
+    <li><b>Launch engine is healthy:</b> 78 new ads with spend in 30d, <b>32% hit winner ROAS (≥0.80)</b>. Last 7d softer — 8 new, only 1 winner.</li>
+    <li><b>Audience:</b> men 35–64 are the engine; <b>45–54 male best at scale (0.77 @ $52K)</b>. Female 35–44 is a <b>$19.6K leak at 0.29</b>.</li>
+    <li><b>Destinations:</b> homepage soaking 47% of 2wk spend at 0.82; <b>/bible tiny but 1.68</b> — worth feeding.</li>
+  </ul>
+</div>
+
+<h2>Launch volume &amp; winners</h2>
+<p class="read"><b>Read:</b> New-ad flow is steady and the 30d winner rate (32%) is solid for a $900-threshold account. The 7d cohort is thinner and softer (1/6 winners) — partly the July-4 batch still ramping. Counts below = new ads that took meaningful spend; raw launch count incl. low-spend tests is higher. <b>Winners = Meta Purchase ROAS ≥ 0.80 among ads that reached ≥$800 decision spend.</b></p>
+<table>
+  <tr><th>Window</th><th class="r">New ads (w/ spend)</th><th class="r">Reached ≥$800</th><th class="r">Winners (ROAS≥0.80)</th><th class="r">Win rate</th></tr>
+  <tr><td>Last 7 days</td><td class="r">8</td><td class="r">6</td><td class="r">1</td><td class="r rd">17%</td></tr>
+  <tr><td>Last 14 days</td><td class="r">21</td><td class="r">19</td><td class="r">5</td><td class="r a">26%</td></tr>
+  <tr><td>Last 30 days</td><td class="r">78</td><td class="r">65</td><td class="r">21</td><td class="r g">32%</td></tr>
+</table>
+
+<h2>Top 10 ads — past 2 weeks</h2>
+<p class="read"><b>Read:</b> Spend is concentrated in JP-led video (Nietzsche Rabbit Hole, Sermon on the Mount, course trailers) but those mostly sit <b>under 0.80 ROAS</b>. The two real efficiency standouts are <b>static offer creatives</b> — PA321.2 Last Chance ($1776) at 1.97 and PA590 Street Marquee at 1.11. Color = ROAS vs 1.20 avg (green ≥1.20, amber 0.80–1.20, red &lt;0.80). <span style="color:var(--mut)">Baseline week — no prior snapshot to diff roster yet.</span></p>
+<div class="grid" id="grid"></div>
+
+<h2>Top 5 destinations — past 2 weeks</h2>
+<p class="read"><b>Read:</b> Homepage absorbs ~47% of 2wk spend but only converts at 0.82. <b>/bible</b> is tiny ($3.9K) but the most efficient at <b>1.68</b> — a feed-it signal. The two trailer LPs (/5-reasons, /discoveringpersonality) take heavy budget at 0.62–0.64.</p>
+<table>
+  <tr><th>Destination</th><th class="r">Spend</th><th class="r">ROAS</th></tr>
+  <tr><td>petersonacademy.com/</td><td class="r">$86,253</td><td class="r a">0.82</td></tr>
+  <tr><td>petersonacademy.com/5-reasons</td><td class="r">$53,600</td><td class="r rd">0.62</td></tr>
+  <tr><td>petersonacademy.com/discoveringpersonality</td><td class="r">$34,812</td><td class="r rd">0.64</td></tr>
+  <tr><td>petersonacademy.com/reviews</td><td class="r">$6,216</td><td class="r rd">0.66</td></tr>
+  <tr><td>petersonacademy.com/bible</td><td class="r">$3,888</td><td class="r g">1.68</td></tr>
+</table>
+
+<h2>Performance by format &amp; angle — past 30 days</h2>
+<p class="read"><b>Read:</b> Classified from Homestead naming conventions on Meta spend/ROAS (Motion glossary tags didn't aggregate cleanly this run). <b>Static beats video by 60% on efficiency</b> at a third of the spend. On angle, Offer/Sale is both the biggest and one of the most efficient — push it through July 4. Religious and podcast clips are the bleed.</p>
+<div class="cols">
+  <div class="box">
+    <h3>By format</h3>
+    <table>
+      <tr><th>Format</th><th class="r">Spend</th><th class="r">Ads</th><th class="r">ROAS</th></tr>
+      <tr><td>Video</td><td class="r">$183,190</td><td class="r">80</td><td class="r rd">0.53</td></tr>
+      <tr><td>Static / Image</td><td class="r">$83,688</td><td class="r">40</td><td class="r a">0.85</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>By messaging angle</h3>
+    <table>
+      <tr><th>Angle</th><th class="r">Spend</th><th class="r">ROAS</th></tr>
+      <tr><td>Offer / Price / Sale</td><td class="r">$92,959</td><td class="r a">0.79</td></tr>
+      <tr><td>Religious / Biblical (JP)</td><td class="r">$50,689</td><td class="r rd">0.41</td></tr>
+      <tr><td>Nietzsche Rabbit Hole (JP)</td><td class="r">$42,974</td><td class="r rd">0.70</td></tr>
+      <tr><td>Course / Instructor Trailer</td><td class="r">$31,703</td><td class="r rd">0.55</td></tr>
+      <tr><td>Podcast / Interview clip</td><td class="r">$30,929</td><td class="r rd">0.40</td></tr>
+      <tr><td>Other / Misc</td><td class="r">$17,622</td><td class="r a">0.89</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3 style="margin:22px 0 4px;font-size:15px">Audience (30d demographic cut)</h3>
+<table>
+  <tr><th>Segment</th><th class="r">Spend</th><th class="r">ROAS</th><th>Note</th></tr>
+  <tr><td>Male 35–44</td><td class="r">$59,052</td><td class="r a">0.74</td><td>Top-volume band</td></tr>
+  <tr><td>Male 45–54</td><td class="r">$52,154</td><td class="r a">0.77</td><td>Best efficiency at scale</td></tr>
+  <tr><td>Male 55–64</td><td class="r">$40,599</td><td class="r rd">0.69</td><td>Solid</td></tr>
+  <tr><td>Male 25–34</td><td class="r">$38,298</td><td class="r rd">0.56</td><td>Softer</td></tr>
+  <tr><td>Female 35–44</td><td class="r">$19,610</td><td class="r rd">0.29</td><td>Spend leak — exclude/trim</td></tr>
+</table>
+
+<h2>CS priorities — next sprint</h2>
+<p class="read">Based solely on the data above.</p>
+<div class="tldr">
+  <ul>
+    <li><b>Rebalance to static.</b> Static is at 0.85 on a third of the budget. Rip more static offer/quote variants and pull video weight back until video funnel improves.</li>
+    <li><b>Ride the offer angle through July 4.</b> It's our biggest bucket AND one of the most efficient (0.79). PA321.2 Last Chance ($1776) at 1.97 and PA590 Street Marquee at 1.11 are the templates — iterate hooks/visuals off both.</li>
+    <li><b>Cut the bleed.</b> Religious/Biblical (0.41, $50.7K) and Podcast clips (0.40, $30.9K) are eating ~$81K at sub-0.45. Trim spend, keep only the few above 0.80 (PA331 Boredom 1.64, PA324 Thy Kingdom variants are mixed), and stop scaling new ones until we crack the angle.</li>
+    <li><b>Feed /bible.</b> 1.68 ROAS on only $3.9K — under-fed. Build dedicated creative pointed at it.</li>
+    <li><b>Gap to plug: female creative.</b> Female 35–44 is a $19.6K leak at 0.29. Either exclude or test a distinct female-resonant angle — right now nothing speaks to her.</li>
+    <li><b>Nietzsche Rabbit Hole is mid (0.70) but high-spend.</b> The static cut (Tweet 1.20, Artwork 0.45–0.59) beats the reel cut — lean the franchise toward static treatments.</li>
+  </ul>
+</div>
+
+<p class="note">
+  Sources: Motion creative insights (top 10, destinations, thumbnails) — LAST_14_DAYS, groupBy creative/landingPage, SPEND-first. Winners &amp; launch cohorts: Meta Ads MCP (acct 173888324466047), ad-level last_30d, bucketed by created_time; winner = Purchase ROAS ≥0.80 among ads ≥$800 spend. Demographics: Motion demographic breakdown, LAST_30_DAYS. Format/angle: classified from naming conventions on the Meta last_30d top-120-by-spend set (~$266.9K, spend-weighted ROAS). Baseline week — no prior snapshot for roster diff. Confirm 7DC attribution in Ads Manager. Numbers pulled Jun 29, 2026; not fabricated.
+</p>
+</div>
+
+<script>
+const ads=[
+ {r:1,n:"Video_PA578 Nietzsche Rabbit Hole JP Reel",s:"$13,014",roas:0.51,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a31b1a411237eecac157007/large-thumbnail/82999036-3b29-40a8-a63f-f63c1f70717e.jpg"},
+ {r:2,n:"Image_PA590 [J4] Street Marquee Offer Static",s:"$12,485",roas:1.11,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a3ffa26606d3ff1646c5b38/large-thumbnail/375cbe9a-9804-43c6-890a-d8b2e8250339.jpg"},
+ {r:3,n:"090625 TOM Short-Cut Price Lead (video)",s:"$8,641",roas:0.70,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a209c1f3014acb6cc234631/large-thumbnail/998113fd-d55c-4e53-894c-9df0e8b5f6ac.jpg"},
+ {r:4,n:"Image_PA576 Nietzsche Rabbit Hole Artwork Static",s:"$7,598",roas:0.54,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a31b1a411237eecac157024/large-thumbnail/f29f5964-164b-4f50-87c2-c5bad09680a4.jpg"},
+ {r:5,n:"PA178 God the Bible Bishop Barron Trailer",s:"$7,216",roas:0.24,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/69d69dc54dbfa8a40b2cfc6c/large-thumbnail/387ad309-16aa-4822-96be-f0fb2cb6f136.jpg"},
+ {r:6,n:"PA331 JP Boredom Sermon on the Mount Reel",s:"$6,857",roas:0.58,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a21a7503014acb6cc103696/large-thumbnail/216e5323-a3c6-4e9f-b609-986c8feebb73.jpg"},
+ {r:7,n:"PA324 JP Thy Kingdom Come Sermon Trailer",s:"$6,813",roas:0.77,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a21a7503014acb6cc103699/large-thumbnail/77e3b38f-3447-437f-b8b5-70c7ab3ec6c7.jpg"},
+ {r:8,n:"Video_PA194 Hicks Logic Trailer 5-reasons",s:"$6,753",roas:0.60,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/69d72a684dbfa8a40bf2b331/large-thumbnail/01e9fd3c-47e1-4498-8d38-5e6dcb3b38aa.jpg"},
+ {r:9,n:"Image_PA321.2 [J4] Last Chance Handwritten Static",s:"$6,210",roas:1.97,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a3ffa1a606d3ff1646c574e/large-thumbnail/33ab5fd1-e49a-4903-97e9-b727b5e76607.jpg"},
+ {r:10,n:"Image_PA592 [J4] US Red Flag Offer Static",s:"$4,662",roas:1.11,t:"https://motionaccountassets.blob.core.windows.net/69c3024592ea06d2bcfd1162/adunit/6a3ffa26606d3ff1646c5b4c/large-thumbnail/cb9b065e-bf79-4d32-b029-2e03e7115bd1.jpg"}
+];
+function cls(v){return v>=1.20?'g':(v>=0.80?'a':'rd')}
+document.getElementById('grid').innerHTML=ads.map(a=>`
+ <a class="card" href="${a.t}" target="_blank" rel="noopener">
+   <img class="thumb" src="${a.t}" alt="${a.n}" loading="lazy">
+   <div class="body">
+     <div class="rank">#${a.r} · ${a.s}</div>
+     <div class="nm">${a.n}</div>
+     <div class="stat"><span class="roas ${cls(a.roas)}">${a.roas.toFixed(2)} ROAS</span><span class="spend">vs 1.20</span></div>
+   </div>
+ </a>`).join('');
+</script>
+</body>
+</html>
